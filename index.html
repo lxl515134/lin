@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>先练 XianLian</title>
+    <style>
+        :root {
+            --primary: #10B981;
+            --primary-light: #34D399;
+            --primary-dark: #059669;
+            --secondary: #6366F1;
+            --accent: #F59E0B;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --success: #10B981;
+            --bg-gradient-start: #F0FDF4;
+            --bg-gradient-end: #ECFDF5;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(255, 255, 255, 0.5);
+            --text-primary: #1F2937;
+            --text-secondary: #6B7280;
+            --text-muted: #9CA3AF;
+            --shadow: 0 4px 20px rgba(16, 185, 129, 0.1);
+            --shadow-lg: 0 10px 40px rgba(16, 185, 129, 0.15);
+            --radius: 16px;
+            --radius-lg: 20px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-container {
+            max-width: 420px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .header {
+            padding: 60px 24px 20px;
+            background: linear-gradient(180deg, var(--primary) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .main-content {
+            padding: 20px 16px;
+            padding-bottom: 90px;
+            min-height: calc(100vh - 120px);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-icon {
+            padding: 10px;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+        }
+
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 10px 20px;
+            padding-bottom: calc(10px + env(safe-area-inset-bottom));
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-muted);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .hero-greeting {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .hero-greeting h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .hero-greeting p {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius);
+            padding: 16px 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .ai-status-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-status-card::before {
+            content: '🤖';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 60px;
+            opacity: 0.1;
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .status-green {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--primary-dark);
+        }
+
+        .status-yellow {
+            background: rgba(245, 158, 11, 0.15);
+            color: #D97706;
+        }
+
+        .status-red {
+            background: rgba(239, 68, 68, 0.15);
+            color: #DC2626;
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin: 16px 0;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .answer-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .answer-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: var(--radius);
+            border: 2px solid transparent;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .answer-btn-yes {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .answer-btn-yes:hover,
+        .answer-btn-yes.selected {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--danger);
+        }
+
+        .answer-btn-no {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .answer-btn-no:hover,
+        .answer-btn-no.selected {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--primary);
+        }
+
+        .slider-container {
+            margin-bottom: 24px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .slider-value {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #E5E7EB;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .option-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            border: 2px solid #E5E7EB;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-secondary);
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .option-btn.selected {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #E5E7EB;
+            transition: all 0.3s ease;
+        }
+
+        .step-dot.active {
+            background: var(--primary);
+            width: 24px;
+            border-radius: 5px;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(16, 185, 129, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .exercise-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .exercise-card:hover {
+            transform: translateX(4px);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .exercise-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .exercise-tags {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .exercise-tag {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary);
+        }
+
+        .exercise-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .exercise-duration {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .exercise-level {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .star.filled {
+            color: var(--accent);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 360px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease-out;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #F3F4F6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 4px;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #F3F4F6;
+        }
+
+        .warning-box {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .warning-box h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--danger);
+            margin-bottom: 8px;
+        }
+
+        .warning-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .warning-box li {
+            font-size: 13px;
+            color: var(--text-secondary);
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .warning-box li::before {
+            content: '⚠️';
+            position: absolute;
+            left: 0;
+            font-size: 12px;
+        }
+
+        .stop-condition-box {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .stop-condition-box h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #D97706;
+            margin-bottom: 8px;
+        }
+
+        .stop-condition-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .stop-condition-box li {
+            font-size: 13px;
+            color: var(--text-secondary);
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .stop-condition-box li::before {
+            content: '🛑';
+            position: absolute;
+            left: 0;
+            font-size: 12px;
+        }
+
+        .timer-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            color: white;
+        }
+
+        .timer-header {
+            position: absolute;
+            top: 60px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .timer-back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .timer-exercise-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .timer-display {
+            font-size: 80px;
+            font-weight: 300;
+            font-family: 'SF Mono', 'Monaco', monospace;
+            margin-bottom: 20px;
+        }
+
+        .timer-progress {
+            width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .timer-progress-bar {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.1s linear;
+        }
+
+        .timer-group-info {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 40px;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 20px;
+        }
+
+        .timer-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .timer-btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 70px;
+            height: 70px;
+            font-size: 20px;
+        }
+
+        .timer-btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .timer-btn-primary:hover {
+            transform: scale(1.05);
+        }
+
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .photo-wall {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 8px 0;
+            scrollbar-width: none;
+            margin-bottom: 20px;
+        }
+
+        .photo-wall::-webkit-scrollbar {
+            display: none;
+        }
+
+        .photo-item {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+
+        .history-item {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .history-date {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .history-actions {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .history-duration {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .profile-section {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 16px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-name {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .profile-name:hover {
+            color: var(--primary);
+        }
+
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .level-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .level-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #E5E7EB;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .menu-item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-icon {
+            font-size: 20px;
+        }
+
+        .menu-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .menu-arrow {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            z-index: 3000;
+            animation: toastIn 0.3s ease-out;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .empty-state-text {
+            font-size: 15px;
+        }
+
+        .session-id {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: monospace;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1>先练</h1>
+            <p>身体状态风险管理系统</p>
+        </div>
+
+        <div class="main-content">
+            <div id="tab-home" class="tab-content active">
+                <div class="hero-greeting">
+                    <h2>你好，<span id="home-nickname">先练用户</span> 👋</h2>
+                    <p>今天身体状态怎么样？</p>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="navigateTo('tab-check')">
+                    开始身体评估
+                </button>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="home-streak">0</div>
+                        <div class="stat-label">连续训练天数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="home-pain-change">--</div>
+                        <div class="stat-label">本周疼痛变化</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="home-rpe-change">--</div>
+                        <div class="stat-label">本周疲劳变化</div>
+                    </div>
+                </div>
+
+                <div class="card ai-status-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">AI 状态评估</div>
+                            <div class="card-subtitle">基于今日身体数据</div>
+                        </div>
+                        <div class="status-indicator" id="ai-status-indicator">
+                            <span id="status-icon">📊</span>
+                            <span id="status-text">完成评估后查看</span>
+                        </div>
+                    </div>
+                    <div class="score-display" id="ai-score">--</div>
+                    <div id="ai-recommendation">
+                        <p style="color: var(--text-muted);">完成评估后，AI 将为您生成今日训练方案</p>
+                    </div>
+                    <div class="session-id" id="home-session-id"></div>
+                </div>
+            </div>
+
+            <div id="tab-check" class="tab-content">
+                <div class="step-indicator">
+                    <div class="step-dot active" id="step-1"></div>
+                    <div class="step-dot" id="step-2"></div>
+                    <div class="step-dot" id="step-3"></div>
+                </div>
+
+                <div id="check-step-1">
+                    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 20px;">风险筛查</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">请回答以下问题，确保训练安全</p>
+
+                    <div class="question-card">
+                        <div class="question-text">最近48小时内有急性损伤（扭伤/拉伤/摔倒）？</div>
+                        <div class="answer-buttons">
+                            <button class="answer-btn answer-btn-yes" onclick="selectSafetyAnswer(0, true)">是</button>
+                            <button class="answer-btn answer-btn-no" onclick="selectSafetyAnswer(0, false)">否</button>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-text">6个月内做过手术？</div>
+                        <div class="answer-buttons">
+                            <button class="answer-btn answer-btn-yes" onclick="selectSafetyAnswer(1, true)">是</button>
+                            <button class="answer-btn answer-btn-no" onclick="selectSafetyAnswer(1, false)">否</button>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-text">当前疼痛 ≥ 7分（0-10分）？</div>
+                        <div class="answer-buttons">
+                            <button class="answer-btn answer-btn-yes" onclick="selectSafetyAnswer(2, true)">是</button>
+                            <button class="answer-btn answer-btn-no" onclick="selectSafetyAnswer(2, false)">否</button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="nextCheckStep()" id="check-step-1-btn" disabled>
+                        下一步
+                    </button>
+                </div>
+
+                <div id="check-step-2" style="display: none;">
+                    <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 20px;">身体状态自评</h3>
+
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>疼痛评分 (NRS)</span>
+                            <span class="slider-value" id="nrs-value">0</span>
+                        </div>
+                        <input type="range" id="nrs-slider" min="0" max="10" value="0" oninput="updateSlider('nrs', this.value)">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+                            <span>无痛</span>
+                            <span>轻微</span>
+                            <span>影响动作</span>
+                            <span>不建议练</span>
+                        </div>
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>疲劳评分 (RPE)</span>
+                            <span class="slider-value" id="rpe-value">0</span>
+                        </div>
+                        <input type="range" id="rpe-slider" min="0" max="10" value="0" oninput="updateSlider('rpe', this.value)">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+                            <span>轻松</span>
+                            <span>可控</span>
+                            <span>有点累</span>
+                            <span>力竭</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">肌肉紧张度</div>
+                        <div class="option-buttons">
+                            <button class="option-btn" onclick="selectOption('tension', '放松')">放松</button>
+                            <button class="option-btn" onclick="selectOption('tension', '轻微紧')">轻微紧</button>
+                            <button class="option-btn" onclick="selectOption('tension', '明显紧')">明显紧</button>
+                            <button class="option-btn" onclick="selectOption('tension', '僵硬疼痛')">僵硬疼痛</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">左右平衡</div>
+                        <div class="option-buttons">
+                            <button class="option-btn" onclick="selectOption('balance', '不明显')">不明显</button>
+                            <button class="option-btn" onclick="selectOption('balance', '轻微')">轻微</button>
+                            <button class="option-btn" onclick="selectOption('balance', '明显')">明显</button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="generatePlan()" id="check-step-2-btn" disabled>
+                        生成训练方案
+                    </button>
+                </div>
+            </div>
+
+            <div id="tab-train" class="tab-content">
+                <div id="train-locked" style="display: none;">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔒</div>
+                        <div class="empty-state-text">今日不宜训练，请休息</div>
+                        <button class="btn btn-secondary btn-block" style="margin-top: 20px;" onclick="navigateTo('tab-check')">
+                            重新评估
+                        </button>
+                    </div>
+                </div>
+
+                <div id="train-no-assessment" style="display: none;">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <div class="empty-state-text">请先去「评估」Tab完成今日状态自评</div>
+                        <button class="btn btn-primary btn-block" style="margin-top: 20px;" onclick="navigateTo('tab-check')">
+                            去评估
+                        </button>
+                    </div>
+                </div>
+
+                <div id="train-plan" style="display: none;">
+                    <div class="card-header" style="margin-bottom: 20px;">
+                        <div>
+                            <div class="card-title">📅 今日训练计划</div>
+                            <div class="card-subtitle" id="train-date">2026-07-14</div>
+                        </div>
+                        <div style="font-size: 16px; font-weight: 600; color: var(--primary);" id="train-total-duration">--</div>
+                    </div>
+
+                    <div id="exercise-list"></div>
+
+                    <button class="btn btn-primary btn-block" onclick="startTraining(0)" style="margin-top: 20px;">
+                        开始今日训练
+                    </button>
+                </div>
+            </div>
+
+            <div id="tab-data" class="tab-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="data-month-days">0</div>
+                        <div class="stat-label">本月训练天数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="data-total-minutes">0</div>
+                        <div class="stat-label">总训练时长(分)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="data-total-actions">0</div>
+                        <div class="stat-label">完成动作数</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title">近7天趋势</div>
+                    <canvas id="trend-chart" width="320" height="200"></canvas>
+                </div>
+
+                <div>
+                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">照片记录</div>
+                    <div class="photo-wall" id="photo-wall">
+                        <div class="empty-state" style="padding: 20px; flex-shrink: 0;">
+                            <div class="empty-state-icon" style="font-size: 32px;">📷</div>
+                            <div class="empty-state-text" style="font-size: 12px;">暂无照片</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">最近训练</div>
+                    <div id="history-list"></div>
+                </div>
+            </div>
+
+            <div id="tab-me" class="tab-content">
+                <div class="profile-section">
+                    <div class="profile-avatar" onclick="changeAvatar()">
+                        <span id="me-avatar">🏃</span>
+                    </div>
+                    <div class="profile-name" onclick="changeNickname()">
+                        <span id="me-nickname">先练用户</span> ✏️
+                    </div>
+                    <div class="level-badge">
+                        <span class="level-number">Lv.<span id="me-level">1</span></span>
+                        <span class="level-title" id="me-title">初学者</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="me-progress"></div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">
+                        <span id="me-progress-text">0/100 分钟升级</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="me-total-minutes">0</div>
+                        <div class="stat-label">累计训练时长(分)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="me-total-days">0</div>
+                        <div class="stat-label">打卡天数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="me-completed">0</div>
+                        <div class="stat-label">完成动作数</div>
+                    </div>
+                </div>
+
+                <div class="menu-item" onclick="clearData()">
+                    <div class="menu-item-left">
+                        <span class="menu-icon">🗑️</span>
+                        <span class="menu-text">清除数据</span>
+                    </div>
+                    <span class="menu-arrow">→</span>
+                </div>
+
+                <div class="menu-item" onclick="showAbout()">
+                    <div class="menu-item-left">
+                        <span class="menu-icon">ℹ️</span>
+                        <span class="menu-text">关于先练</span>
+                    </div>
+                    <span class="menu-arrow">→</span>
+                </div>
+
+                <div style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 12px;">
+                    版本 2.1.0
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-bar">
+            <div class="nav-item active" onclick="navigateTo('tab-home')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">首页</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('tab-check')">
+                <span class="nav-icon">✅</span>
+                <span class="nav-label">评估</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('tab-train')">
+                <span class="nav-icon">💪</span>
+                <span class="nav-label">训练</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('tab-data')">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">记录</span>
+            </div>
+            <div class="nav-item" onclick="navigateTo('tab-me')">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">我的</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-title">详情</div>
+                <div class="modal-close" onclick="closeModal()">×</div>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <div id="timer-screen" class="timer-screen" style="display: none;">
+        <div class="timer-header">
+            <div class="timer-back-btn" onclick="exitTimer()">←</div>
+            <div class="timer-exercise-name" id="timer-exercise-name">动作名称</div>
+        </div>
+        <div class="timer-display" id="timer-display">00:45</div>
+        <div class="timer-progress">
+            <div class="timer-progress-bar" id="timer-progress-bar"></div>
+        </div>
+        <div class="timer-group-info" id="timer-group-info">第 1 组 / 3 组</div>
+        <div class="timer-controls">
+            <button class="timer-btn timer-btn-secondary" onclick="toggleTimer()">⏸️</button>
+            <button class="timer-btn timer-btn-primary" onclick="completeGroup()">完成</button>
+            <button class="timer-btn timer-btn-secondary" onclick="resetTimer()">🔄</button>
+        </div>
+        <div style="margin-top: 30px; font-size: 14px; color: rgba(255,255,255,0.6);">保持呼吸，不要憋气</div>
+    </div>
+
+    <script>
+        const EXERCISE_DB = [
+            {
+                id: "ex001",
+                name: "肩部环绕",
+                target: "肩部",
+                category: "放松",
+                level: 1,
+                duration: 60,
+                groups: 3,
+                steps: ["站立或坐姿，双肩放松", "缓慢向前画圈，幅度由小到大", "完成10次后反向画圈", "重复2-3组"],
+                contraindications: ["肩袖损伤急性期", "肩关节脱位史"],
+                stopConditions: ["肩部刺痛", "弹响伴随疼痛"]
+            },
+            {
+                id: "ex002",
+                name: "颈部拉伸",
+                target: "颈部",
+                category: "放松",
+                level: 1,
+                duration: 45,
+                groups: 3,
+                steps: ["坐姿或站姿，背部挺直", "慢慢将头倾向右侧，感受左侧颈部拉伸", "保持15秒后慢慢回到中间", "左侧重复，每侧做2-3组"],
+                contraindications: ["颈椎间盘突出急性期", "颈部骨折病史"],
+                stopConditions: ["眩晕", "手臂麻木"]
+            },
+            {
+                id: "ex003",
+                name: "猫牛式",
+                target: "腰部",
+                category: "灵活",
+                level: 1,
+                duration: 60,
+                groups: 3,
+                steps: ["四点支撑跪姿，双手与肩同宽", "吸气时抬头塌腰，臀部上翘", "呼气时低头含胸，背部拱起", "配合呼吸重复10-15次"],
+                contraindications: ["腰椎间盘突出急性期", "下背部急性损伤"],
+                stopConditions: ["下背部刺痛", "腿部放射性疼痛"]
+            },
+            {
+                id: "ex004",
+                name: "髋部拉伸",
+                target: "髋部",
+                category: "拉伸",
+                level: 2,
+                duration: 60,
+                groups: 2,
+                steps: ["坐姿，双腿伸直", "将右脚踝放在左膝上，形成4字", "身体前倾，感受右侧臀部拉伸", "保持30秒后换侧，每侧做2组"],
+                contraindications: ["髋关节置换术后", "髋部骨折病史"],
+                stopConditions: ["髋部剧烈疼痛", "关节卡顿"]
+            },
+            {
+                id: "ex005",
+                name: "靠墙静蹲",
+                target: "膝部",
+                category: "力量",
+                level: 2,
+                duration: 45,
+                groups: 3,
+                steps: ["背部贴墙站立，双脚与肩同宽", "慢慢下蹲，膝盖不超过脚尖", "保持大腿与地面平行", "坚持30-60秒，做2-3组"],
+                contraindications: ["膝关节炎急性期", "半月板损伤"],
+                stopConditions: ["膝盖刺痛", "不稳"]
+            },
+            {
+                id: "ex006",
+                name: "平板支撑",
+                target: "核心",
+                category: "力量",
+                level: 2,
+                duration: 45,
+                groups: 3,
+                steps: ["俯卧，肘部支撑，身体成一条直线", "收紧核心，保持身体稳定", "保持呼吸，不要憋气", "坚持30-60秒，做2-3组"],
+                contraindications: ["腕管综合征", "肩部损伤"],
+                stopConditions: ["腰部塌陷", "肩部疼痛"]
+            },
+            {
+                id: "ex007",
+                name: "全身拉伸",
+                target: "全身",
+                category: "拉伸",
+                level: 1,
+                duration: 90,
+                groups: 1,
+                steps: ["站姿，双脚与肩同宽", "双臂向上伸展，掌心相对", "慢慢向右侧弯曲，感受左侧拉伸", "保持15秒后换侧", "前后左右各做2次"],
+                contraindications: ["无特别禁忌症"],
+                stopConditions: ["剧烈疼痛"]
+            },
+            {
+                id: "ex008",
+                name: "腹式呼吸",
+                target: "呼吸",
+                category: "放松",
+                level: 1,
+                duration: 60,
+                groups: 3,
+                steps: ["坐姿或仰卧，双手放在腹部", "用鼻子慢慢吸气，感受腹部鼓起", "用嘴巴慢慢呼气，感受腹部收缩", "重复10-15次，保持呼吸平稳"],
+                contraindications: ["无特别禁忌症"],
+                stopConditions: ["呼吸困难"]
+            }
+        ];
+
+        let currentSessionId = generateSessionId();
+        let currentAssessment = {};
+        let currentPlan = [];
+        let timerInterval = null;
+        let timerTime = 0;
+        let timerDuration = 60;
+        let currentExerciseIndex = 0;
+        let currentGroup = 1;
+        let timerRunning = false;
+
+        function generateSessionId() {
+            return 'SL-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2, 4).toUpperCase();
+        }
+
+        function initApp() {
+            loadData();
+            updateHomeStats();
+            updateMeStats();
+            updateDataStats();
+            renderTrendChart();
+            renderPhotoWall();
+            renderHistory();
+            checkTrainStatus();
+            document.getElementById('home-session-id').textContent = 'Session: ' + currentSessionId;
+        }
+
+        function navigateTo(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            if (tabId === 'tab-data') {
+                updateDataStats();
+                renderTrendChart();
+                renderPhotoWall();
+                renderHistory();
+            } else if (tabId === 'tab-train') {
+                checkTrainStatus();
+            }
+        }
+
+        let safetyAnswers = [null, null, null];
+
+        function selectSafetyAnswer(index, value) {
+            safetyAnswers[index] = value;
+            
+            const buttons = event.currentTarget.parentElement.querySelectorAll('.answer-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+
+            const allAnswered = safetyAnswers.every(a => a !== null);
+            document.getElementById('check-step-1-btn').disabled = !allAnswered;
+        }
+
+        function nextCheckStep() {
+            const hasInjury = safetyAnswers[0];
+            const hasSurgery = safetyAnswers[1];
+            const hasSeverePain = safetyAnswers[2];
+
+            if (hasInjury || hasSurgery || hasSeverePain) {
+                showModal('训练暂停', 
+                    '<div class="warning-box"><h4>⚠️ 安全警告</h4><p>根据您的情况，建议先咨询医生或康复师。今日暂不推荐居家训练。</p></div>',
+                    '<button class="btn btn-primary btn-block" onclick="closeModal()">我知道了</button>');
+                
+                saveAssessment({
+                    date: new Date().toISOString().split('T')[0],
+                    safety: {
+                        acuteInjury: hasInjury,
+                        surgery: hasSurgery,
+                        severePain: hasSeverePain
+                    },
+                    nrs: 0,
+                    rpe: 0,
+                    tension: '放松',
+                    imbalance: '不明显',
+                    passed: false,
+                    sessionId: currentSessionId
+                });
+
+                setTimeout(() => {
+                    closeModal();
+                    navigateTo('tab-train');
+                }, 2000);
+                return;
+            }
+
+            document.getElementById('step-1').classList.remove('active');
+            document.getElementById('step-2').classList.add('active');
+            document.getElementById('check-step-1').style.display = 'none';
+            document.getElementById('check-step-2').style.display = 'block';
+        }
+
+        let selfAssessment = {
+            nrs: 0,
+            rpe: 0,
+            tension: null,
+            balance: null
+        };
+
+        function updateSlider(type, value) {
+            document.getElementById(type + '-value').textContent = value;
+            selfAssessment[type] = parseInt(value);
+            checkSelfAssessmentComplete();
+        }
+
+        function selectOption(type, value) {
+            const allButtons = document.querySelectorAll('.option-buttons .option-btn');
+            const tensionOptions = ['放松', '轻微紧', '明显紧', '僵硬疼痛'];
+            const balanceOptions = ['不明显', '轻微', '明显'];
+            
+            allButtons.forEach(btn => {
+                const btnText = btn.textContent.trim();
+                if (type === 'tension') {
+                    if (tensionOptions.includes(btnText)) {
+                        btn.classList.toggle('selected', btnText === value);
+                    }
+                } else {
+                    if (balanceOptions.includes(btnText)) {
+                        btn.classList.toggle('selected', btnText === value);
+                    }
+                }
+            });
+            
+            selfAssessment[type] = value;
+            checkSelfAssessmentComplete();
+        }
+
+        function checkSelfAssessmentComplete() {
+            const complete = selfAssessment.nrs !== null && 
+                           selfAssessment.rpe !== null && 
+                           selfAssessment.tension !== null && 
+                           selfAssessment.balance !== null;
+            document.getElementById('check-step-2-btn').disabled = !complete;
+        }
+
+        function generatePlan() {
+            const loadingOverlay = document.createElement('div');
+            loadingOverlay.className = 'loading-overlay';
+            loadingOverlay.innerHTML = `
+                <div class="loading-spinner"></div>
+                <div class="loading-text">AI 正在生成训练方案...</div>
+            `;
+            document.body.appendChild(loadingOverlay);
+
+            setTimeout(() => {
+                const nrs = selfAssessment.nrs;
+                const tension = selfAssessment.tension;
+                
+                let plan = [];
+                
+                if (nrs >= 5) {
+                    plan = EXERCISE_DB.filter(e => e.category === '放松' || e.name === '腹式呼吸');
+                    plan = plan.slice(0, 2);
+                } else if (tension === '明显紧' || tension === '僵硬疼痛') {
+                    plan = EXERCISE_DB.filter(e => e.category === '放松' || e.category === '灵活');
+                    plan = plan.slice(0, 3);
+                } else {
+                    const relaxation = EXERCISE_DB.filter(e => e.category === '放松');
+                    const strength = EXERCISE_DB.filter(e => e.category === '力量');
+                    const stretch = EXERCISE_DB.filter(e => e.category === '拉伸');
+                    plan = [relaxation[0], strength[0], stretch[0], EXERCISE_DB.find(e => e.name === '腹式呼吸')].filter(Boolean);
+                }
+
+                currentPlan = plan;
+                currentAssessment = {
+                    date: new Date().toISOString().split('T')[0],
+                    safety: { acuteInjury: false, surgery: false, severePain: false },
+                    ...selfAssessment,
+                    passed: true,
+                    sessionId: currentSessionId,
+                    plan: plan.map(e => e.id)
+                };
+
+                saveAssessment(currentAssessment);
+                savePlan(plan);
+
+                loadingOverlay.remove();
+                
+                document.getElementById('step-2').classList.remove('active');
+                document.getElementById('step-3').classList.add('active');
+                
+                showModal('方案已生成', 
+                    `<div style="text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">🎉</div>
+                        <p style="font-size: 16px; color: var(--text-primary); margin-bottom: 8px;">基于你的身体状态数据，AI已生成今日训练方案</p>
+                        <p style="font-size: 14px; color: var(--text-muted);">共 ${plan.length} 个动作，预计 ${plan.reduce((a, b) => a + b.duration * b.groups, 0) / 60} 分钟</p>
+                        <div class="session-id" style="text-align: center; margin-top: 16px;">Session: ${currentSessionId}</div>
+                    </div>`,
+                    '<button class="btn btn-primary btn-block" onclick="closeModal(); navigateTo(\'tab-train\');">去训练</button>');
+                
+                updateHomeStats();
+            }, 2000);
+        }
+
+        function checkTrainStatus() {
+            const today = new Date().toISOString().split('T')[0];
+            const assessments = getAssessments();
+            const todayAssessment = assessments.find(a => a.date === today);
+
+            if (!todayAssessment) {
+                document.getElementById('train-no-assessment').style.display = 'block';
+                document.getElementById('train-plan').style.display = 'none';
+                document.getElementById('train-locked').style.display = 'none';
+                return;
+            }
+
+            if (!todayAssessment.passed) {
+                document.getElementById('train-no-assessment').style.display = 'none';
+                document.getElementById('train-plan').style.display = 'none';
+                document.getElementById('train-locked').style.display = 'block';
+                return;
+            }
+
+            document.getElementById('train-no-assessment').style.display = 'none';
+            document.getElementById('train-locked').style.display = 'none';
+            document.getElementById('train-plan').style.display = 'block';
+
+            const plan = getPlan();
+            if (plan && plan.length > 0) {
+                renderExerciseList(plan);
+            }
+        }
+
+        function renderExerciseList(plan) {
+            const list = document.getElementById('exercise-list');
+            list.innerHTML = '';
+
+            plan.forEach((ex, index) => {
+                const card = document.createElement('div');
+                card.className = 'exercise-card';
+                card.onclick = () => showExerciseDetail(ex);
+                
+                const stars = Array(3).fill('☆').map((s, i) => 
+                    `<span class="star ${i < ex.level ? 'filled' : ''}">${s}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div class="exercise-header">
+                        <div class="exercise-name">${ex.name}</div>
+                    </div>
+                    <div class="exercise-tags">
+                        <span class="exercise-tag">${ex.target}</span>
+                        <span class="exercise-tag">${ex.category}</span>
+                    </div>
+                    <div class="exercise-meta">
+                        <div class="exercise-duration">⏱️ ${ex.duration}秒 × ${ex.groups}组</div>
+                        <div class="exercise-level">${stars}</div>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+
+            const totalDuration = plan.reduce((a, b) => a + b.duration * b.groups, 0);
+            document.getElementById('train-total-duration').textContent = `${Math.ceil(totalDuration / 60)} 分钟`;
+            document.getElementById('train-date').textContent = new Date().toLocaleDateString('zh-CN');
+        }
+
+        function showExerciseDetail(exercise) {
+            const stars = Array(3).fill('☆').map((s, i) => 
+                `<span class="star ${i < exercise.level ? 'filled' : ''}">${s}</span>`
+            ).join('');
+
+            let contraindicationsHtml = '';
+            if (exercise.contraindications && exercise.contraindications.length > 0) {
+                contraindicationsHtml = `
+                    <div class="warning-box">
+                        <h4>⚠️ 禁忌症</h4>
+                        <ul>
+                            ${exercise.contraindications.map(c => `<li>${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            let stopConditionsHtml = '';
+            if (exercise.stopConditions && exercise.stopConditions.length > 0) {
+                stopConditionsHtml = `
+                    <div class="stop-condition-box">
+                        <h4>🛑 停止条件</h4>
+                        <ul>
+                            ${exercise.stopConditions.map(c => `<li>${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            document.getElementById('modal-title').textContent = exercise.name;
+            document.getElementById('modal-body').innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 64px;">${getExerciseEmoji(exercise.target)}</div>
+                </div>
+                <div class="exercise-tags" style="justify-content: center;">
+                    <span class="exercise-tag">${exercise.target}</span>
+                    <span class="exercise-tag">${exercise.category}</span>
+                    <span class="exercise-tag">${stars}</span>
+                </div>
+                <div style="margin-top: 20px;">
+                    <h4 style="font-size: 15px; font-weight: 600; margin-bottom: 12px;">训练步骤</h4>
+                    <ol style="padding-left: 20px;">
+                        ${exercise.steps.map((s, i) => `<li style="margin-bottom: 8px; font-size: 14px; color: var(--text-secondary);">${s}</li>`).join('')}
+                    </ol>
+                </div>
+                ${contraindicationsHtml}
+                ${stopConditionsHtml}
+            `;
+            document.getElementById('modal-footer').innerHTML = `
+                <button class="btn btn-primary btn-block" onclick="startExercise('${exercise.id}')">开始训练</button>
+            `;
+            document.getElementById('modal-overlay').style.display = 'flex';
+        }
+
+        function getExerciseEmoji(target) {
+            const emojis = {
+                '肩部': '💪',
+                '颈部': '🦱',
+                '腰部': '🦴',
+                '髋部': '🦵',
+                '膝部': '🦶',
+                '核心': '🏋️',
+                '全身': '🧘',
+                '呼吸': '💨'
+            };
+            return emojis[target] || '🏃';
+        }
+
+        function startTraining(index) {
+            const plan = getPlan();
+            if (plan.length === 0 || !plan[index]) return;
+            startExercise(plan[index].id);
+        }
+
+        function startExercise(exerciseId) {
+            closeModal();
+            const exercise = EXERCISE_DB.find(e => e.id === exerciseId);
+            if (!exercise) return;
+
+            currentExerciseIndex = currentPlan.findIndex(e => e.id === exerciseId);
+            currentGroup = 1;
+            timerDuration = exercise.duration;
+            timerTime = timerDuration;
+
+            document.getElementById('timer-exercise-name').textContent = exercise.name;
+            document.getElementById('timer-group-info').textContent = `第 ${currentGroup} 组 / ${exercise.groups} 组`;
+            updateTimerDisplay();
+            updateTimerProgress();
+
+            document.getElementById('timer-screen').style.display = 'flex';
+            startTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerRunning = true;
+            timerInterval = setInterval(() => {
+                timerTime--;
+                updateTimerDisplay();
+                updateTimerProgress();
+                if (timerTime <= 0) {
+                    completeGroup();
+                }
+            }, 1000);
+        }
+
+        function toggleTimer() {
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+            } else {
+                startTimer();
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerTime = timerDuration;
+            updateTimerDisplay();
+            updateTimerProgress();
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerTime / 60);
+            const seconds = timerTime % 60;
+            document.getElementById('timer-display').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateTimerProgress() {
+            const progress = ((timerDuration - timerTime) / timerDuration) * 100;
+            document.getElementById('timer-progress-bar').style.width = `${progress}%`;
+        }
+
+        function completeGroup() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+
+            const exercise = currentPlan[currentExerciseIndex];
+            
+            if (currentGroup < exercise.groups) {
+                currentGroup++;
+                timerTime = timerDuration;
+                document.getElementById('timer-group-info').textContent = `第 ${currentGroup} 组 / ${exercise.groups} 组`;
+                updateTimerDisplay();
+                updateTimerProgress();
+                startTimer();
+            } else {
+                nextExercise();
+            }
+        }
+
+        function nextExercise() {
+            if (currentExerciseIndex < currentPlan.length - 1) {
+                currentExerciseIndex++;
+                const nextExercise = currentPlan[currentExerciseIndex];
+                currentGroup = 1;
+                timerDuration = nextExercise.duration;
+                timerTime = timerDuration;
+
+                document.getElementById('timer-exercise-name').textContent = nextExercise.name;
+                document.getElementById('timer-group-info').textContent = `第 ${currentGroup} 组 / ${nextExercise.groups} 组`;
+                updateTimerDisplay();
+                updateTimerProgress();
+                startTimer();
+            } else {
+                finishTraining();
+            }
+        }
+
+        function exitTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            document.getElementById('timer-screen').style.display = 'none';
+        }
+
+        function finishTraining() {
+            document.getElementById('timer-screen').style.display = 'none';
+            
+            showModal('训练完成', 
+                `<div style="text-align: center;">
+                    <div style="font-size: 64px; margin-bottom: 16px;">🎉</div>
+                    <p style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">恭喜完成今日训练！</p>
+                    <p style="font-size: 14px; color: var(--text-muted);">共完成 ${currentPlan.length} 个动作</p>
+                    <div style="margin-top: 20px;">
+                        <button class="btn btn-primary btn-block" onclick="saveTraining(); closeModal(); navigateTo('tab-data');">保存记录</button>
+                    </div>
+                </div>`, '');
+        }
+
+        function saveTraining() {
+            const today = new Date().toISOString().split('T')[0];
+            const totalDuration = currentPlan.reduce((a, b) => a + b.duration * b.groups, 0);
+            
+            const training = {
+                date: today,
+                actions: currentPlan.map(e => e.name),
+                duration: Math.ceil(totalDuration / 60),
+                groups: currentPlan.reduce((a, b) => a + b.groups, 0),
+                sessionId: currentSessionId
+            };
+
+            const trainings = getTrainings();
+            trainings.push(training);
+            localStorage.setItem('xianlian_trainings', JSON.stringify(trainings));
+
+            updateUserStats(totalDuration);
+        }
+
+        function updateUserStats(durationSeconds) {
+            const user = getUser();
+            user.totalMinutes += Math.ceil(durationSeconds / 60);
+            
+            const today = new Date().toISOString().split('T')[0];
+            const trainings = getTrainings();
+            const todayTraining = trainings.find(t => t.date === today);
+            
+            if (!todayTraining || trainings.length === 0 || trainings[trainings.length - 1].date !== today) {
+                user.totalDays++;
+            }
+
+            const levelThresholds = [0, 100, 300, 600, 1000, 1500, 2100, 2800, 3600, 4500];
+            let level = 1;
+            for (let i = levelThresholds.length - 1; i >= 0; i--) {
+                if (user.totalMinutes >= levelThresholds[i]) {
+                    level = i + 1;
+                    break;
+                }
+            }
+            user.level = level;
+
+            localStorage.setItem('xianlian_user', JSON.stringify(user));
+        }
+
+        function showModal(title, body, footer) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = body;
+            document.getElementById('modal-footer').innerHTML = footer;
+            document.getElementById('modal-overlay').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').style.display = 'none';
+        }
+
+        function saveAssessment(assessment) {
+            const assessments = getAssessments();
+            const existingIndex = assessments.findIndex(a => a.date === assessment.date);
+            if (existingIndex >= 0) {
+                assessments[existingIndex] = assessment;
+            } else {
+                assessments.push(assessment);
+            }
+            localStorage.setItem('xianlian_assessments', JSON.stringify(assessments));
+        }
+
+        function savePlan(plan) {
+            localStorage.setItem('xianlian_current_plan', JSON.stringify(plan));
+        }
+
+        function getPlan() {
+            const plan = localStorage.getItem('xianlian_current_plan');
+            return plan ? JSON.parse(plan) : [];
+        }
+
+        function getAssessments() {
+            const assessments = localStorage.getItem('xianlian_assessments');
+            return assessments ? JSON.parse(assessments) : [];
+        }
+
+        function getTrainings() {
+            const trainings = localStorage.getItem('xianlian_trainings');
+            return trainings ? JSON.parse(trainings) : [];
+        }
+
+        function getUser() {
+            const user = localStorage.getItem('xianlian_user');
+            return user ? JSON.parse(user) : {
+                name: '先练用户',
+                level: 1,
+                totalMinutes: 0,
+                totalDays: 0,
+                avatar: '🏃',
+                createdAt: new Date().toISOString().split('T')[0]
+            };
+        }
+
+        function loadData() {
+            const user = getUser();
+            document.getElementById('home-nickname').textContent = user.name;
+            document.getElementById('me-nickname').textContent = user.name;
+            document.getElementById('me-avatar').textContent = user.avatar || '🏃';
+        }
+
+        function updateHomeStats() {
+            const trainings = getTrainings();
+            const assessments = getAssessments();
+            
+            const today = new Date();
+            const streak = calculateStreak(trainings);
+            document.getElementById('home-streak').textContent = streak;
+
+            const thisWeek = [];
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toISOString().split('T')[0];
+                const assessment = assessments.find(a => a.date === dateStr);
+                if (assessment) {
+                    thisWeek.push(assessment);
+                }
+            }
+
+            if (thisWeek.length >= 2) {
+                const firstNrs = thisWeek[0].nrs;
+                const lastNrs = thisWeek[thisWeek.length - 1].nrs;
+                const nrsChange = firstNrs - lastNrs;
+                document.getElementById('home-pain-change').textContent = 
+                    nrsChange > 0 ? `↓${nrsChange}` : nrsChange < 0 ? `↑${Math.abs(nrsChange)}` : '--';
+
+                const firstRpe = thisWeek[0].rpe;
+                const lastRpe = thisWeek[thisWeek.length - 1].rpe;
+                const rpeChange = firstRpe - lastRpe;
+                document.getElementById('home-rpe-change').textContent = 
+                    rpeChange > 0 ? `↓${rpeChange}` : rpeChange < 0 ? `↑${Math.abs(rpeChange)}` : '--';
+            }
+
+            const todayAssessment = assessments.find(a => a.date === new Date().toISOString().split('T')[0]);
+            if (todayAssessment) {
+                const score = Math.max(0, 100 - todayAssessment.nrs * 5 - todayAssessment.rpe * 3);
+                document.getElementById('ai-score').textContent = score;
+                
+                let statusColor = 'status-green';
+                let statusIcon = '🟢';
+                let statusText = '适合训练';
+                
+                if (todayAssessment.nrs >= 7 || !todayAssessment.passed) {
+                    statusColor = 'status-red';
+                    statusIcon = '🔴';
+                    statusText = '不宜训练';
+                } else if (todayAssessment.nrs >= 5 || todayAssessment.rpe >= 7) {
+                    statusColor = 'status-yellow';
+                    statusIcon = '🟡';
+                    statusText = '谨慎训练';
+                }
+
+                document.getElementById('ai-status-indicator').className = `status-indicator ${statusColor}`;
+                document.getElementById('status-icon').textContent = statusIcon;
+                document.getElementById('status-text').textContent = statusText;
+
+                const plan = getPlan();
+                if (plan.length > 0) {
+                    document.getElementById('ai-recommendation').innerHTML = `
+                        <p style="font-size: 14px; color: var(--text-secondary);">推荐动作：${plan.map(e => e.name).join('、')}</p>
+                        <p style="font-size: 12px; color: var(--text-muted);">预计时长：${plan.reduce((a, b) => a + b.duration * b.groups, 0) / 60} 分钟</p>
+                    `;
+                }
+            }
+        }
+
+        function calculateStreak(trainings) {
+            if (trainings.length === 0) return 0;
+            
+            const dates = trainings.map(t => t.date).sort().reverse();
+            const today = new Date().toISOString().split('T')[0];
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayStr = yesterday.toISOString().split('T')[0];
+            
+            if (!dates.includes(today) && !dates.includes(yesterdayStr)) {
+                return 0;
+            }
+
+            let streak = 0;
+            let checkDate = new Date();
+            
+            while (true) {
+                const dateStr = checkDate.toISOString().split('T')[0];
+                if (dates.includes(dateStr)) {
+                    streak++;
+                    checkDate.setDate(checkDate.getDate() - 1);
+                } else {
+                    break;
+                }
+            }
+            
+            return streak;
+        }
+
+        function updateMeStats() {
+            const user = getUser();
+            const trainings = getTrainings();
+            
+            document.getElementById('me-level').textContent = user.level;
+            
+            const titles = ['初学者', '入门者', '进阶者', '熟练者', '精英', '专家', '大师', '传奇', '宗师', '至尊'];
+            document.getElementById('me-title').textContent = titles[user.level - 1] || '初学者';
+            
+            const levelThresholds = [0, 100, 300, 600, 1000, 1500, 2100, 2800, 3600, 4500];
+            const currentThreshold = levelThresholds[user.level - 1] || 0;
+            const nextThreshold = levelThresholds[user.level] || 9999;
+            const progress = ((user.totalMinutes - currentThreshold) / (nextThreshold - currentThreshold)) * 100;
+            
+            document.getElementById('me-progress').style.width = `${Math.min(100, Math.max(0, progress))}%`;
+            document.getElementById('me-progress-text').textContent = `${user.totalMinutes}/${nextThreshold} 分钟升级`;
+            
+            document.getElementById('me-total-minutes').textContent = user.totalMinutes;
+            document.getElementById('me-total-days').textContent = user.totalDays;
+            document.getElementById('me-completed').textContent = trainings.reduce((sum, t) => sum + t.actions.length, 0);
+        }
+
+        function updateDataStats() {
+            const trainings = getTrainings();
+            const today = new Date();
+            const currentMonth = today.getMonth();
+            const currentYear = today.getFullYear();
+            
+            const monthTrainings = trainings.filter(t => {
+                const date = new Date(t.date);
+                return date.getMonth() === currentMonth && date.getFullYear() === currentYear;
+            });
+            
+            const uniqueDays = new Set(monthTrainings.map(t => t.date)).size;
+            const totalMinutes = trainings.reduce((sum, t) => sum + t.duration, 0);
+            const totalActions = trainings.reduce((sum, t) => sum + t.actions.length, 0);
+            
+            document.getElementById('data-month-days').textContent = uniqueDays;
+            document.getElementById('data-total-minutes').textContent = totalMinutes;
+            document.getElementById('data-total-actions').textContent = totalActions;
+        }
+
+        function renderTrendChart() {
+            const canvas = document.getElementById('trend-chart');
+            const ctx = canvas.getContext('2d');
+            const assessments = getAssessments();
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const today = new Date();
+            const labels = [];
+            const nrsData = [];
+            const rpeData = [];
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                labels.push(`${date.getMonth() + 1}/${date.getDate()}`);
+                
+                const dateStr = date.toISOString().split('T')[0];
+                const assessment = assessments.find(a => a.date === dateStr);
+                
+                nrsData.push(assessment ? assessment.nrs : null);
+                rpeData.push(assessment ? assessment.rpe : null);
+            }
+            
+            const padding = 40;
+            const chartWidth = canvas.width - padding * 2;
+            const chartHeight = canvas.height - padding * 2;
+            const stepX = chartWidth / 6;
+            const stepY = chartHeight / 10;
+            
+            ctx.strokeStyle = '#E5E7EB';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                ctx.beginPath();
+                ctx.moveTo(padding, padding + i * stepY);
+                ctx.lineTo(canvas.width - padding, padding + i * stepY);
+                ctx.stroke();
+            }
+            
+            ctx.fillStyle = '#9CA3AF';
+            ctx.font = '12px sans-serif';
+            ctx.textAlign = 'center';
+            labels.forEach((label, i) => {
+                ctx.fillText(label, padding + i * stepX, canvas.height - 15);
+            });
+            
+            ctx.textAlign = 'right';
+            for (let i = 0; i <= 10; i += 2) {
+                ctx.fillText(i.toString(), padding - 10, padding + (10 - i) * stepY + 4);
+            }
+            
+            function drawLine(data, color) {
+                ctx.beginPath();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                
+                let started = false;
+                data.forEach((value, i) => {
+                    if (value !== null) {
+                        const x = padding + i * stepX;
+                        const y = padding + (10 - value) * stepY;
+                        if (!started) {
+                            ctx.moveTo(x, y);
+                            started = true;
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+                        
+                        ctx.beginPath();
+                        ctx.arc(x, y, 5, 0, Math.PI * 2);
+                        ctx.fillStyle = color;
+                        ctx.fill();
+                        ctx.strokeStyle = 'white';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+                });
+                
+                ctx.stroke();
+            }
+            
+            drawLine(nrsData, '#EF4444');
+            drawLine(rpeData, '#3B82F6');
+            
+            ctx.font = '12px sans-serif';
+            ctx.fillStyle = '#EF4444';
+            ctx.fillText('疼痛 NRS', 200, 20);
+            ctx.fillStyle = '#3B82F6';
+            ctx.fillText('疲劳 RPE', 270, 20);
+        }
+
+        function renderPhotoWall() {
+            const photoWall = document.getElementById('photo-wall');
+            photoWall.innerHTML = '<div class="empty-state" style="padding: 20px; flex-shrink: 0;"><div class="empty-state-icon" style="font-size: 32px;">📷</div><div class="empty-state-text" style="font-size: 12px;">暂无照片</div></div>';
+        }
+
+        function renderHistory() {
+            const historyList = document.getElementById('history-list');
+            const trainings = getTrainings().sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (trainings.length === 0) {
+                historyList.innerHTML = '<div class="empty-state" style="padding: 40px 20px;"><div class="empty-state-icon" style="font-size: 32px;">📝</div><div class="empty-state-text" style="font-size: 13px;">暂无训练记录</div></div>';
+                return;
+            }
+            
+            historyList.innerHTML = trainings.map(training => `
+                <div class="history-item">
+                    <div class="history-date">${formatDate(training.date)}</div>
+                    <div class="history-actions">${training.actions.join('、')}</div>
+                    <div class="history-duration">⏱️ ${training.duration} 分钟 · ${training.groups} 组</div>
+                </div>
+            `).join('');
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return `${date.getMonth() + 1}月${date.getDate()}日`;
+        }
+
+        function changeNickname() {
+            const newName = prompt('请输入新昵称：', getUser().name);
+            if (newName && newName.trim()) {
+                const user = getUser();
+                user.name = newName.trim();
+                localStorage.setItem('xianlian_user', JSON.stringify(user));
+                loadData();
+                updateMeStats();
+            }
+        }
+
+        function changeAvatar() {
+            const avatars = ['🏃', '🧘', '🏋️', '🤸', '⛹️', '🏊', '🚴', '🏆', '⭐', '🔥'];
+            const current = getUser().avatar || '🏃';
+            const currentIndex = avatars.indexOf(current);
+            const newIndex = (currentIndex + 1) % avatars.length;
+            
+            const user = getUser();
+            user.avatar = avatars[newIndex];
+            localStorage.setItem('xianlian_user', JSON.stringify(user));
+            loadData();
+        }
+
+        function clearData() {
+            if (confirm('确定要清除所有数据吗？此操作不可恢复。')) {
+                localStorage.removeItem('xianlian_user');
+                localStorage.removeItem('xianlian_assessments');
+                localStorage.removeItem('xianlian_trainings');
+                localStorage.removeItem('xianlian_current_plan');
+                location.reload();
+            }
+        }
+
+        function showAbout() {
+            showModal('关于先练', 
+                `<div style="text-align: center;">
+                    <div style="font-size: 48px; margin-bottom: 16px;">💪</div>
+                    <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">先练 XianLian</h3>
+                    <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">身体状态风险管理系统</p>
+                    <div style="text-align: left; font-size: 13px; color: var(--text-muted);">
+                        <p>版本：2.1.0</p>
+                        <p>定位：面向久坐办公族的身体状态风险管理系统</p>
+                        <p>核心：先判断，再训练</p>
+                        <p>闭环：评估 → 训练 → 记录</p>
+                    </div>
+                </div>`,
+                '<button class="btn btn-primary btn-block" onclick="closeModal()">我知道了</button>');
+        }
+
+        window.addEventListener('load', initApp);
